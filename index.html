@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIFT GRID | Fast, Scalable E-Commerce Platforms from Karnataka, India</title>
+    <meta name="description" content="DRIFT GRID builds fast, scalable online shopping software and e-commerce platforms. Founded by 14-year-old Founder &amp; CEO Loknath KM in Karnataka, India. Launching January 12, 2027.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        drift: {
+                            gold: '#F59E0B',
+                            blue: '#06B6D4',
+                            dark: '#0B0F19',
+                            darker: '#05070A'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { opacity: 0.5, filter: 'blur(8px)' },
+                            '100%': { opacity: 1, filter: 'blur(12px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #05070A;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Thematic Grid Background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Ambient Glows */
+        .ambient-glow-blue {
+            position: fixed;
+            width: 80vh;
+            height: 80vh;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 60%);
+            top: -20vh;
+            left: -20vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .ambient-glow-gold {
+            position: fixed;
+            width: 80vh;
+            height: 80vh;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, transparent 60%);
+            bottom: -20vh;
+            right: -20vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Border Glows for Cards */
+        .service-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(11,15,25,0.8) 0%, rgba(5,7,10,0.9) 100%);
+            backdrop-filter: blur(10px);
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, rgba(6, 182, 212, 0.3), rgba(245, 158, 11, 0.3));
+            z-index: -1;
+            border-radius: inherit;
+            transition: all 0.4s ease;
+        }
+        .service-card:hover::before {
+            background: linear-gradient(45deg, #06B6D4, #F59E0B);
+            filter: blur(4px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #05070A; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06B6D4; }
+    </style>
+</head>
+<body class="font-inter antialiased relative selection:bg-drift-blue selection:text-white">
+
+    <!-- Background Elements -->
+    <div class="bg-grid"></div>
+    <div class="ambient-glow-blue"></div>
+    <div class="ambient-glow-gold"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full p-4 md:p-6 z-50 bg-drift-darker/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="font-orbitron text-xl md:text-2xl font-bold tracking-widest text-white flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <span class="text-drift-blue drop-shadow-[0_0_8px_rgba(6,182,212,0.8)]">DRIFT</span>
+                <span class="text-drift-gold drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]">GRID</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-wider font-semibold text-gray-400">
+                <a href="#services" class="hover:text-drift-blue transition duration-300">Services</a>
+                <a href="#about" class="hover:text-white transition duration-300">About</a>
+                <a href="chat.html" class="hover:text-drift-gold transition duration-300">Chat Bot</a>
+                <a href="#contact" class="hover:text-drift-gold transition duration-300">Contact</a>
+            </div>
+            <a href="chat.html" class="md:hidden text-drift-gold font-orbitron uppercase text-sm tracking-wider">Chat Bot</a>
+            <a href="#contact" class="md:hidden text-drift-blue font-orbitron uppercase text-sm tracking-wider hover:text-white transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center px-4 relative pt-24">
+        <div class="text-center z-10 max-w-5xl mx-auto">
+            <div class="inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full border border-drift-blue/30 bg-drift-blue/10 backdrop-blur-sm text-drift-blue text-xs md:text-sm uppercase tracking-[0.2em] font-semibold animate-pulse-slow">
+                <span class="w-2 h-2 rounded-full bg-drift-blue animate-ping"></span>
+                Launching Jan 12 &middot; Made in Karnataka, India
+            </div>
+            
+            <h1 class="font-orbitron text-4xl md:text-6xl lg:text-8xl font-black tracking-tight mb-6 uppercase leading-tight">
+                Building <br/>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-600 drop-shadow-[0_0_15px_rgba(6,182,212,0.3)]">Next-Gen</span> 
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 to-orange-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]">Commerce</span>
+            </h1>
+            
+            <p class="text-gray-400 text-base md:text-xl font-light tracking-wide mb-10 max-w-2xl mx-auto px-4">
+                DRIFT GRID builds fast, scalable online shopping software and e-commerce platforms that help brands sell more, load quicker and grow without limits.
+            </p>
+            
+            <!-- Launch Countdown -->
+            <div id="launch" class="mb-12 px-4">
+                <p id="launch-label" class="font-orbitron text-xs md:text-sm uppercase tracking-[0.3em] text-drift-gold mb-5 drop-shadow-[0_0_8px_rgba(245,158,11,0.6)]">
+                    Launching January 12, 2027
+                </p>
+                <div id="countdown" class="flex justify-center gap-3 md:gap-5" aria-live="polite">
+                    <div class="service-card rounded-xl w-20 md:w-28 py-4 md:py-5">
+                        <div id="cd-days" class="font-orbitron text-3xl md:text-5xl font-black text-white">--</div>
+                        <div class="text-[10px] md:text-xs text-gray-500 uppercase tracking-[0.2em] mt-2 font-semibold">Days</div>
+                    </div>
+                    <div class="service-card rounded-xl w-20 md:w-28 py-4 md:py-5">
+                        <div id="cd-hours" class="font-orbitron text-3xl md:text-5xl font-black text-white">--</div>
+                        <div class="text-[10px] md:text-xs text-gray-500 uppercase tracking-[0.2em] mt-2 font-semibold">Hours</div>
+                    </div>
+                    <div class="service-card rounded-xl w-20 md:w-28 py-4 md:py-5">
+                        <div id="cd-mins" class="font-orbitron text-3xl md:text-5xl font-black text-white">--</div>
+                        <div class="text-[10px] md:text-xs text-gray-500 uppercase tracking-[0.2em] mt-2 font-semibold">Mins</div>
+                    </div>
+                    <div class="service-card rounded-xl w-20 md:w-28 py-4 md:py-5">
+                        <div id="cd-secs" class="font-orbitron text-3xl md:text-5xl font-black text-drift-blue drop-shadow-[0_0_10px_rgba(6,182,212,0.5)]">--</div>
+                        <div class="text-[10px] md:text-xs text-gray-500 uppercase tracking-[0.2em] mt-2 font-semibold">Secs</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center px-4">
+                <a href="#services" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 bg-drift-blue border border-drift-blue rounded-lg hover:bg-transparent hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] focus:outline-none overflow-hidden w-full sm:w-auto">
+                    <span class="relative flex items-center gap-3 uppercase tracking-wider text-sm font-orbitron">
+                        Explore Services
+                    </span>
+                </a>
+                <a href="#contact" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 bg-transparent border border-gray-700 rounded-lg hover:border-drift-gold hover:text-drift-gold focus:outline-none overflow-hidden w-full sm:w-auto">
+                    <span class="relative flex items-center gap-3 uppercase tracking-wider text-sm font-orbitron">
+                        Start a Project
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-4 relative z-10 border-t border-white/5 bg-drift-darker/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="font-orbitron text-3xl md:text-5xl font-bold text-white mb-6 uppercase tracking-wider">Core Capabilities</h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-drift-blue to-drift-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                
+                <!-- Service 1 -->
+                <div class="service-card p-8 rounded-2xl group transform transition duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-xl bg-drift-blue/10 border border-drift-blue/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-8 h-8 text-drift-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="font-orbitron text-xl font-bold text-white mb-3 tracking-wide">E-Commerce Platforms</h3>
+                    <p class="text-gray-400 leading-relaxed font-light text-sm">
+                        Complete online stores built from the ground up: product catalogs, carts, checkout and order management on secure, scalable cloud architecture.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card p-8 rounded-2xl group transform transition duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="font-orbitron text-xl font-bold text-white mb-3 tracking-wide">Shopping Experiences</h3>
+                    <p class="text-gray-400 leading-relaxed font-light text-sm">
+                        Mobile-first storefronts with smooth, intuitive UI/UX that turn visitors into customers on every screen, from phones to desktops.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card p-8 rounded-2xl group transform transition duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-xl bg-drift-gold/10 border border-drift-gold/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-8 h-8 text-drift-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="font-orbitron text-xl font-bold text-white mb-3 tracking-wide">Speed & Scale</h3>
+                    <p class="text-gray-400 leading-relaxed font-light text-sm">
+                        Lightning-fast page loads and infrastructure that handles traffic spikes on sale days, so your store stays online when it matters most.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 relative z-10 border-t border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+            <div class="lg:w-1/2 relative w-full px-4 sm:px-8">
+                <!-- Decorative Graphic / CEO Profile Abstract -->
+                <div class="relative w-full max-w-sm mx-auto">
+                    <!-- Glowing Background -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-drift-blue/30 to-drift-gold/30 rounded-2xl blur-2xl transform rotate-3"></div>
+                    
+                    <!-- Card Body -->
+                    <div class="relative bg-gradient-to-b from-[#111827] to-[#05070A] border border-white/10 rounded-2xl flex flex-col items-center justify-center p-8 lg:p-10 backdrop-blur-md shadow-2xl">
+                        
+                        <!-- Founder & CEO Photo -->
+                        <div class="relative w-40 h-48 mb-6">
+                            <div class="absolute -inset-1 bg-gradient-to-tr from-drift-blue to-drift-gold rounded-2xl opacity-70 blur-sm"></div>
+                            <img src="images/ceo-photo.jpg"
+                                 alt="Portrait of DRIFT GRID Founder and CEO Loknath KM"
+                                 class="relative w-full h-full object-cover object-center rounded-2xl border border-white/20 shadow-xl"
+                                 loading="lazy">
+                        </div>
+                        
+                        <h4 class="font-orbitron text-2xl font-bold text-white mb-1 uppercase tracking-wider">Loknath KM</h4>
+                        <div class="inline-flex items-center gap-2 mb-5">
+                            <div class="w-2 h-2 rounded-full bg-drift-blue animate-pulse"></div>
+                            <p class="text-drift-blue text-xs uppercase tracking-widest font-bold">14 y/o Founder & CEO</p>
+                        </div>
+                        
+                        <div class="w-16 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mb-5"></div>
+                        
+                        <p class="text-gray-400 text-center text-sm font-light leading-relaxed italic">
+                            "Age is just a number. Great software is about solving real problems, and I'm here to make online shopping faster for everyone."
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 space-y-6 text-center lg:text-left px-4">
+                <h2 class="font-orbitron text-3xl md:text-4xl font-bold text-white uppercase">Visionary Leadership</h2>
+                <h3 class="text-xl text-drift-gold font-semibold font-orbitron tracking-wide">A 14-Year-Old Founder from Karnataka</h3>
+                <p class="text-gray-400 leading-relaxed font-light text-lg">
+                    DRIFT GRID was founded by <strong>Loknath KM</strong>, a 14-year-old Founder &amp; CEO from Karnataka, India. What started as a passion for code has become a mission: building fast, scalable online shopping software and e-commerce platforms for businesses of every size.
+                </p>
+                <p class="text-gray-400 leading-relaxed font-light text-lg">
+                    From a first online store to a high-traffic marketplace, every project is built with precision: quick-loading storefronts, smooth checkouts and backends ready to grow with your business.
+                </p>
+                
+                <div class="pt-8 flex justify-center lg:justify-start gap-12">
+                    <div class="text-center lg:text-left">
+                        <div class="text-4xl font-orbitron font-bold text-white drop-shadow-[0_0_10px_rgba(6,182,212,0.5)]">14<span class="text-drift-blue">y/o</span></div>
+                        <div class="text-xs text-gray-500 uppercase tracking-[0.2em] mt-2 font-semibold">Founder & CEO</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="text-4xl font-orbitron font-bold text-white drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]">KA<span class="text-drift-gold">, IN</span></div>
+                        <div class="text-xs text-gray-500 uppercase tracking-[0.2em] mt-2 font-semibold">Karnataka, India</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact" class="pt-24 pb-12 border-t border-white/10 bg-[#020305] relative z-20">
+        <div class="max-w-6xl mx-auto px-4">
+            
+            <div class="bg-gradient-to-br from-gray-900 to-black p-8 md:p-16 rounded-3xl border border-white/10 mb-16 relative overflow-hidden text-center shadow-2xl">
+                <!-- Decorative Blur Orbs inside Contact Box -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-drift-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-drift-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <h2 class="font-orbitron text-3xl md:text-5xl font-bold text-white mb-6 uppercase relative z-10">Ready to Initiate?</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-base md:text-lg font-light relative z-10 px-4">
+                    Ready to launch or scale your online store? Partner with Loknath KM and DRIFT GRID to build a fast, scalable e-commerce platform for your business.
+                </p>
+                
+                <a href="mailto:contact@driftgrid.com" class="relative z-10 inline-flex items-center gap-3 px-6 py-4 md:px-8 bg-white/5 border border-white/20 rounded-full text-white hover:bg-white/10 hover:border-drift-blue transition-all duration-300 font-orbitron tracking-widest text-xs md:text-sm uppercase">
+                    <svg class="w-5 h-5 text-drift-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    contact@driftgrid.com
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6">
+                <div class="font-orbitron text-xl font-bold tracking-widest text-white flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-gray-400 hover:text-drift-blue transition-colors">DRIFT</span>
+                    <span class="text-gray-500 hover:text-drift-gold transition-colors">GRID</span>
+                </div>
+                
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-500 hover:text-drift-blue transition-colors">
+                        <span class="sr-only">LinkedIn</span>
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">
+                        <span class="sr-only">X (Twitter)</span>
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 4.15H5.078z" /></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <p class="text-gray-700 text-xs text-center mt-8 font-mono">
+                &copy; <span id="year"></span> DRIFT GRID SOFTWARE. FOUNDED BY LOKNATH KM IN KARNATAKA, INDIA. ALL RIGHTS RESERVED.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Launch countdown: January 12, 2027, midnight India Standard Time
+        (function () {
+            const launchAt = new Date('2027-01-12T00:00:00+05:30').getTime();
+            const pad = n => String(n).padStart(2, '0');
+            const els = ['days', 'hours', 'mins', 'secs'].map(k => document.getElementById('cd-' + k));
+            let timer;
+            function tick() {
+                const diff = launchAt - Date.now();
+                if (diff <= 0) {
+                    clearInterval(timer);
+                    document.getElementById('countdown').classList.add('hidden');
+                    document.getElementById('launch-label').textContent = "We're live! Launched January 12, 2027";
+                    return;
+                }
+                const s = Math.floor(diff / 1000);
+                const parts = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+                parts.forEach((v, i) => { els[i].textContent = pad(v); });
+            }
+            tick();
+            timer = setInterval(tick, 1000);
+        })();
+
+        // Smooth scroll for anchor links with offset for fixed header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    const headerOffset = 80; // height of fixed nav
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      
+                    window.scrollTo({
+                         top: offsetPosition,
+                         behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
